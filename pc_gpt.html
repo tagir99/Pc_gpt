@@ -1,0 +1,343 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Конструктор процессора</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c111d;color:#eef3ff;font:15px system-ui,Arial;--m:#54ebc0;--mut:#99a9c5;--line:#303e56;user-select:none}button{font:inherit;color:inherit;background:#202c41;border:1px solid #364660;border-radius:8px;padding:9px 13px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover,.picked{border-color:var(--m);color:var(--m);background:#1f3741}button:active{transform:translateY(1px)}button:disabled{opacity:.4;pointer-events:none}svg{vertical-align:middle}header{position:relative;background:#15223a;overflow:hidden;border-bottom:1px solid #3a455f}#sky{width:100%;height:100%;position:absolute;image-rendering:pixelated}main,.bar{width:min(1450px,95%);margin:auto}.bar,.row,.between{display:flex;align-items:center;gap:10px}.bar,.between{justify-content:space-between}.bar{height:99px;position:relative}#logo{width:60px;image-rendering:pixelated}#brand{width:min(38vw,445px);image-rendering:pixelated;filter:drop-shadow(2px 3px #0b1122)}.bar button{background:#101a2beb;border-color:#495671;height:42px}.bar button:hover{color:var(--m)}main{padding:20px 0}.layout{display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:16px}.panel{background:#161f30;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 20px #03081133}.workspace{display:flex;flex-direction:column}.toolbar{padding:11px 16px;border-bottom:1px solid var(--line)}.toolbar button,.small{padding:7px;background:transparent;border-color:transparent;color:#b1c0d7}.toolbar button:hover,.small:hover{background:#26344b;color:white}.toolbar .row{gap:3px}h3,h2,p{margin:0}h3{font-size:17px}h2{font-size:25px;letter-spacing:-.6px;margin:12px 0 8px}.sep{height:22px;border-left:1px solid var(--line);margin:0 7px}#zoom{font:14px monospace;color:#c2cfe1;width:47px;text-align:center}#field{flex:1;min-height:390px;position:relative;overflow:hidden;background:#101827;touch-action:none}#board{position:absolute;inset:0;width:100%;height:100%}#board text{font-family:monospace;font-weight:bold;pointer-events:none}#board image{image-rendering:pixelated;pointer-events:none}.node{cursor:grab}.port{cursor:crosshair}.slot{cursor:pointer}.port:hover circle,.slot:hover rect{stroke:white;stroke-width:3}.foot{border-top:1px solid var(--line);font-size:13px;padding:12px 17px;color:var(--mut)}.dot{width:8px;height:8px;border-radius:50%;background:#63748e;display:inline-block;margin-right:6px}.on{background:#ffb44e;box-shadow:0 0 9px #ff993a88}.mint,.active{color:var(--m)}aside{padding:21px;display:flex;flex-direction:column;gap:0}.eyebrow{font:bold 13px monospace;letter-spacing:1.4px;color:var(--m)}#steps{display:flex;gap:5px;margin-top:14px}#steps i{height:5px;flex:1;background:#303d54;border-radius:2px;cursor:pointer}#steps .now{background:var(--m)}#steps .done{background:#26967e}p{font-size:14px;color:#b0bfd6;line-height:1.55}#details{margin:18px 0;flex:1}table{border-collapse:separate;border-spacing:0;width:100%;font: bold 14px monospace;text-align:center;color:#adbed9;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:10px}td,th{padding:7px;border-bottom:1px solid #2b384f}th{background:#202c41;color:#d7e2f5}tr:last-child td{border:0}tr.live{background:#203c40;color:var(--m)}tbody tr{cursor:pointer}tbody tr:hover{background:#2a3852}.gold{color:#ffb857}.primary{background:#51e4b6;color:#092d2b;border:none;border-bottom:4px solid #279d84;font-weight:750;padding:12px}.primary:hover{background:#78f7cc;color:#08231f}#hint{margin-top:8px;color:#c1cee4}#inventory{margin-top:16px;padding:15px 20px 18px}.tabs{display:flex;gap:5px}.tabs button{background:none;border-color:transparent;padding:7px 14px;color:var(--mut);font-size:14px}.tabs .active{color:var(--m);background:#1d3c41;border-color:#2a5b59}#items{display:flex;gap:11px;margin-top:14px;overflow:auto;padding-bottom:3px}.tile{min-width:91px;flex:1;max-width:182px;position:relative;flex-direction:column;gap:5px;background:#101928;border-radius:9px;padding:10px 2px 8px;touch-action:none;font:bold 14px monospace}.tile img{width:62px;image-rendering:pixelated;pointer-events:none}.key{position:absolute;top:6px;left:8px;color:#8395b3;font:12px monospace}#toast{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:8px;background:#25364f;border:1px solid #4d6683;max-width:94%;width:max-content;font-size:14px;pointer-events:none}dialog{max-width:min(470px,94vw);color:white;padding:24px!important}dialog::backdrop{background:#040711bb}dialog button{margin:5px 0;width:100%}dialog .small{width:auto}dialog p{margin:14px 0}#ghost{position:fixed;pointer-events:none;image-rendering:pixelated;width:70px;transform:translate(-50%,-50%);z-index:20}#status{flex:1}.info{font-size:13px;color:var(--mut)}#details button{margin-top:10px}b{color:#eef5ff}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 275px;gap:10px}aside{padding:15px}.bar{height:80px}#field{min-height:320px}.foot{font-size:12px}.bar button{padding:8px}.row{gap:6px}}
+@media(max-width:800px){.layout{display:contents}main{display:flex;flex-direction:column;gap:12px;padding-top:12px}aside{order:3}#inventory{margin:0;padding:10px}#field{min-height:0;height:53vw;flex:none}.tile{min-width:78px}.tile img{width:48px}.bar{height:68px}.bar span,.legend,#inventory h3,.toolbar h3{display:none}#logo{width:37px}#brand{width:41vw}.toolbar{padding:5px}.bar button{padding:6px;height:34px}.bar .row{gap:3px}.tabs button{padding:6px 10px}#items{margin-top:8px;gap:6px}.foot{padding:9px}.toolbar .sep{margin:0 2px}#toast{font-size:12px}#inventory .between{justify-content:center}}
+
+table[style*="12px"] td{padding:3px}#manual{font-size:13px;padding:7px 10px;color:#bfcee2}
+#manual.picked{color:var(--m)}
+#manual[hidden]{display:none}
+@media(min-width:801px) and (max-height:870px){
+.bar{height:76px}main{padding:12px 0}#inventory{margin-top:12px;padding:9px 16px}#items{margin-top:7px}.tile{padding:5px 2px}.tile img{width:51px}aside{padding:16px}#details{margin:12px 0}td,th{padding:5px}#field{min-height:335px}.toolbar{padding:7px 12px}.foot{padding:10px 14px}#hint{margin-top:3px}h2{margin:8px 0 5px}}
+@media(min-width:801px) and (max-height:745px){.bar{height:63px}#logo{width:47px}#field{min-height:300px}aside{padding:12px 16px}#details{margin:8px 0}#steps{margin-top:9px}td,th{padding:4px}.tile img{width:43px}.tile{gap:2px}main{padding:8px 0}#inventory{margin-top:8px}}
+@media(max-width:1100px){#bench{display:none}.toolbar .sep{display:none}}
+@media(max-width:800px){#manual{font-size:11px;padding:6px}.toolbar button{padding:4px}.toolbar .row{gap:1px}#zoom{width:40px;font-size:12px}}
+</style>
+<header><canvas id="sky"></canvas><div class="bar"><div class="row"><canvas id="logo" width="32" height="32"></canvas><canvas id="brand" width="284" height="17" aria-label="Конструктор процессора"></canvas></div><div class="row"><button id="levels" title="Уровни"></button><button id="sound" title="Звук"></button><button id="music" title="Музыка"></button><button id="help" title="Как играть"></button></div></div></header>
+<main><div class="layout"><section class="workspace panel"><div class="between toolbar"><div class="row"><h3 id="bench"></h3><i class="sep"></i><button id="undo" title="Отменить"></button><button id="redo" title="Повторить"></button><button id="trash" title="Ластик"></button><button id="reset" title="Начать заново"></button></div><button id="manual" title="Самостоятельная сборка без шаблона"></button><div class="row"><button id="minus" title="Уменьшить"></button><span id="zoom">100%</span><button id="plus" title="Увеличить"></button><button id="fit" title="По центру"></button></div></div>
+<div id="field"><svg id="board"></svg><div id="toast" hidden></div></div><div class="row foot"><span id="status"></span><span class="legend"><i class="dot"></i>0 · Нет сигнала　<i class="dot on"></i>1 · Сигнал</span></div></section>
+<aside class="panel"><div class="between"><div id="lv" class="eyebrow"></div><span id="count" class="info"></span></div><div id="steps"></div><h2 id="title"></h2><p id="task"></p><div id="details"></div><button id="check" class="primary"></button><button id="hint" class="small"></button></aside></div>
+<section class="panel" id="inventory"><div class="between"><h3 id="inv"></h3><div class="tabs" id="tabs"></div></div><div id="items"></div></section></main>
+<dialog id="modal" class="panel"></dialog><img id="ghost" hidden>
+<script>
+const $=id=>document.getElementById(id), B=$('board'),M=$('modal'),paths={
+levels:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',sound:'M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8 M19 5q7 7 0 14',mute:'M3 9h4l5-5v16l-5-5H3z M16 9l6 6m0-6l-6 6',music:'M9 18V5l12-2v13 M9 18a3 3 0 1 1-3-3h3 M21 16a3 3 0 1 1-3-3h3 M9 9l12-2',help:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0 M9 9a3 3 0 1 1 5 2l-2 2v1m0 3v.2',undo:'M9 5L3 11l6 6 M3 11h11q7 0 7 8',redo:'M15 5l6 6-6 6 M21 11H10q-7 0-7 8',trash:'M3 14L14 3l7 7-10 10H8z M8 9l8 7 M11 20h10',reset:'M4 10a8 8 0 1 1 1 7 M4 4v6h6',minus:'M5 12h14',plus:'M5 12h14 M12 5v14',fit:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',check:'M4 12l5 5L20 6',hint:'M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9z M10 21h4',box:'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10',bench:'M3 4h18v16H3z M3 10h18M3 15h18M9 4v16M15 4v16'};
+function icon(i){return `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[i]}"/></svg>`}
+for(let i in paths)if($(i))$(i).innerHTML=icon(i)
+$('levels').innerHTML+='<span>Уровни</span>';$('check').innerHTML+=' Проверить схему';$('hint').innerHTML+=' Подсказка';$('inv').innerHTML='<span class="mint">'+icon('box')+'</span> Инвентарь';$('bench').innerHTML='<span class="mint">'+icon('bench')+'</span> Верстак';
+function ctx(id){return $(id).getContext('2d')}
+function rect(c,col,x,y,w,h){c.fillStyle=col;c.fillRect(x,y,w,h)}
+function sky(){
+let a=$('sky'),w=a.width=Math.floor(innerWidth/3),h=a.height=36,c=ctx('sky'),seed=8,R=()=> (seed=seed*16807%2147483647)/2147483647
+let g=c.createLinearGradient(0,0,0,h);['#151f3c','#424276','#bf627c','#ffae67'].forEach((k,i)=>g.addColorStop(i/3,k));rect(c,g,0,0,w,h)
+for(let i=0;i<w/4;i++)rect(c,'#ffefcdad',~~(R()*w),~~(R()*19),1,1)
+let X=~~(w*.635);for(let i=16;i>0;i-=3)rect(c,'#ff996320',X-i,19-i,i*2,i*2)
+rect(c,'#ffdc88',X-6,13,12,12);rect(c,'#fff3af',X-5,14,10,10)
+for(let i=0;i<35;i++)rect(c,'#ffab933d',~~(R()*w),~~(R()*13)+10,~~(R()*24)+3,1)
+for(let j=0;j<3;j++)for(let x=0;x<w;x+=2){
+let y=~~(20+j*6+4*Math.sin(x/14+j)+3*Math.sin(x/6+j)+R()*2+5*Math.exp(-((x-X)**2)/500))
+rect(c,['#654773','#373556','#141e35'][j],x,y,2,36)
+if(j===2&&R()<.43){let H=~~(R()*13)+6;for(let k=0;k<H;k++){let d=~~(k*.23+(k%4)*.4);rect(c,'#111b30',x-d,y-H+k,1+d*2,1)}}}
+g=c.createLinearGradient(0,0,w,0);['#101a2efc','#111b30e6','#10182b00','#10182b00','#10182bb0'].forEach((k,i)=>g.addColorStop(i/4,k));rect(c,g,0,0,w,h)}
+sky();window.onresize=sky;
+let letters={'К':[17,18,20,24,20,18,17],'О':[14,17,17,17,17,17,14],'Н':[17,17,17,31,17,17,17],'С':[15,16,16,16,16,16,15],'Т':[31,4,4,4,4,4,4],'Р':[30,17,17,30,16,16,16],'У':[17,17,17,15,1,1,30],'П':[31,17,17,17,17,17,17],'Ц':[18,18,18,18,18,31,1],'Е':[31,16,16,30,16,16,31],'А':[14,17,17,31,17,17,17]}
+;[... 'КОНСТРУКТОР ПРОЦЕССОРА'].forEach((l,i)=>letters[l]?.forEach((n,y)=>{for(let x=0;x<5;x++)if(n&(16>>x))rect(ctx('brand'),i<11?'#f3f8ff':'#61f1c3',i*13+x*2,y*2+1,2,2)}))
+let L=ctx('logo');for(let i=6;i<28;i+=5){rect(L,'#f4bc68',i,0,2,32);rect(L,'#f4bc68',0,i,32,2)}
+for(let [n,k] of [[3,'#081628'],[4,'#54e8b8'],[6,'#288679'],[8,'#12263b'],[11,'#66f8cb'],[13,'#2dac90']])rect(L,k,n,n,32-n*2,32-n*2)
+
+const groups=[['AND','OR','NOT','XOR','NAND','NOR','BUF'],['IN','OUT','WIRE','WALL','BUS','NUM','CLK'],['MUX','HA','FA','ADD2','REG','ALU','ROM']],
+types=groups.flat(),names=['И','ИЛИ','НЕ','Исключающее ИЛИ','И-НЕ','ИЛИ-НЕ','Повторитель','Рычаг','Лампа','Проводник','Изолятор','Вход 0–15','Дисплей','Такт','Мультиплексор','Полусумматор','Сумматор','Сумматор 2 бита','Регистр','Арифметика','Программа'],
+colors=['#3eddb3','#55acff','#c187ff','#ffad51','#f57489','#6091ed','#61dadb','#92a4bb','#92a4bb','#de8952','#99a2ae','#47cbb8','#63aada','#d497ed','#a488ef','#ed9651','#daa442','#54bceb','#4bd69e','#e99c53','#bf87ec']
+const pins={NOT:'A',BUF:'A',IN:'',OUT:'D',WIRE:'D',WALL:'',BUS:'',NUM:'D',CLK:'',MUX:'ABS',FA:'ABC',ADD2:'ABC',REG:'D',ALU:'RXF',ROM:''}
+function ins(t){return pins[t]??'AB'}
+function outs(t){return ['OUT','NUM','WALL'].includes(t)?'':['FA','HA','ADD2'].includes(t)?'SC':t==='ROM'?'XF':'Y'}
+function name(t){return groups[1].includes(t)?names[types.indexOf(t)].split(' ')[0]:t}
+const cache={}
+function art(t,v=0){
+let key=t+!!v;if(cache[key])return cache[key]
+let c=document.createElement('canvas');c.width=c.height=40;let a=c.getContext('2d'),base=v&&['IN','OUT','CLK','WIRE'].includes(t)?'#ffb445':colors[types.indexOf(t)],rgb=parseInt(base.slice(1),16)
+let shade=f=>'rgb('+[16,8,0].map(n=>~~(((rgb>>n)&255)*f)).join(',')+')',r=(x,y,w,h,k)=>rect(a,typeof k==='number'?shade(k):k,x,y,w,h),ink='#0c192c'
+r(3,7,34,32,ink);for(let i=0;i<6;i++)r(3+i,7-i,34-i*2,2,ink)
+for(let i=0;i<5;i++)r(5+i,8-i,30-2*i,2,1.35)
+r(5,9,30,28,.54);r(5,9,30,24,1);r(5,9,30,2,1.22);r(5,11,2,22,1.1);r(33,11,2,22,.8)
+for(let i=0;i<32;i++)r(6+i*13%26,10+(i*7+i*i)%24,2+i%3,2,i%2?.87:1.09)
+r(9,13,22,17,.52);r(10,14,20,15,.23)
+let W='#f6ffff',p=(x,y,w=2,h=2)=>r(x,y,w,h,W)
+if(['AND','NAND','OR','NOR','XOR'].includes(t)){
+let d=t==='XOR'?2:0,n=t.startsWith('N'),and=t.includes('AND')
+for(let i=-5;i<=5;i++){let x=and?15:14+d+Math.floor((5-Math.abs(i))/2),end=and?24-Math.max(0,Math.abs(i)-2):25-Math.abs(i)
+r(x,21+i,end-x,1,W);if(d)r(x-3,21+i,1,1,W)}
+if(n)p(25,20,3,3);else p(24,21,4,1)
+}else if(t==='NOT'||t==='BUF'){for(let i=0;i<10;i++)r(14+i,16+~~(i/2),1,11-2*~~(i/2),W);if(t==='NOT')p(25,20,3,3)}
+else if(t==='IN'||t==='CLK'){r(14,22,12,5,.7);r(16,21,8,4,1.2);for(let i=0;i<11;i++)r(18+(v?1:-1)*~~(i*.55),22-i,4,2,'#d59453');r(v?21:11,9,8,7,ink);r(v?22:12,10,6,5,v?'#fff2a5':'#bcc9df')}
+else if(t==='OUT'){r(12,15,16,13,v?'#ff8b20':'#425474');r(14,16,12,10,v?'#ffe778':'#617391');r(15,17,5,4,v?'white':'#99aaca')}
+else if(t==='WIRE'){r(5,20,30,4,v?'#fff097':'#ce7742')}
+else if(t==='WALL'){for(let i=0;i<3;i++)for(let j=0;j<3;j++)r(8+j*8,13+i*6,7,5,.75)}
+else{a.fillStyle=W;a.font='bold 12px monospace';a.textAlign='center';a.fillText(({MUX:'?',HA:'+',FA:'+',ADD2:'+2',REG:'R',ALU:'±',ROM:'▶',BUS:'01',NUM:'88'})[t],20,26)}
+return cache[key]=c.toDataURL()}
+let audio,fx=true,music=false,beat=0
+function tone(f,d=.08,vol=.04,m=false){
+if(!m&&!fx)return;try{audio??=new AudioContext();audio.resume();let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type=m?'triangle':'square';o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start();o.stop(t+d)}catch{}}
+setInterval(()=>{if(music)tone([220,330,440,494,392,330,294,247,196,294,392,440,330,294,247,294][beat++%16],.85,.052,true)},410)
+$('music').onclick=()=>{music=!music;$('music').classList.toggle('picked',music);if(music)tone(330,.4,.05,true)}
+$('sound').onclick=()=>{fx=!fx;$('sound').innerHTML=icon(fx?'sound':'mute');tone(440)}
+let timer
+function say(t){clearTimeout(timer);$('toast').hidden=false;$('toast').textContent=t;timer=setTimeout(()=>$('toast').hidden=true,3300)}
+function modal(title,html){M.innerHTML=`<div class="between"><h2>${title}</h2><button class="small" onclick="M.close()">✕</button></div>${html}`;if(!M.open)M.showModal()}
+$('help').onclick=()=>modal('Руководство',`<p><b>Установка.</b> Перетащите блок на пунктир или выберите его и нажмите на поле. Готовые контуры подключаются сами. Блоки можно двигать. Нажмите на рычаг для смены бита.</p><p><b>Проводка.</b> Нажмите на правый контакт источника и левый контакт приёмника или протяните провод. Один выход может питать несколько входов. Пересечения изолированы. Проводник служит промежуточной точкой. Изолятор занимает клетку без контактов.</p><p><b>Правка.</b> ПКМ или ластик удаляет блок или связь. Повторное нажатие на выбранный инструмент или Esc снимает выбор. Колесо меняет масштаб, движение за пустое поле сдвигает вид.</p><p><b>Модули.</b> MUX выбирает A при S=0, иначе B. HA, FA и ADD2 выдают сумму S и перенос C. REG запоминает D по кнопке такта. CLK меняет бит каждый такт. ROM выдаёт операнд X и команду F для ALU (0 — сложить, 1 — вычесть, 2 — загрузить). Шины передают числа 0–15, логические элементы работают с младшим битом.</p><button onclick="M.close()">Понятно</button>`)
+const lessons=[
+['Логическое И','Зажгите лампу Y, только когда оба входа A и B равны 1. Поставьте один блок в пунктирную ячейку.','Выберите AND и нажмите на пунктир. Затем включите B.',['AND']],
+['Инвертор','Получите на выходе Y значение, противоположное входу A.','Инвертор NOT меняет 1 на 0 и наоборот.',['NOT']],
+['Исключающее ИЛИ','Соберите XOR без готового XOR. Выход равен 1, если включён ровно один вход.','Сверху OR, снизу NAND. Объедините их выходы через AND.',['OR','NAND','AND']],
+['Полусумматор','Сложите два бита. S — младший бит суммы, C — перенос при сумме 2.','XOR вычислит S, а AND — перенос C.',['XOR','AND']],
+['Выбор сигнала','Передайте A при S = 0 или B при S = 1. Используйте готовый модуль.','В разделе «Модули» выберите MUX. Вход S управляет выбором.',['MUX']],
+['4-битный сумматор','Сложите A и B (0–15) из пар двухбитных частей H и L. Выведите обе части суммы и перенос C.','Поставьте два ADD2. Нижний по разряду L передаёт перенос в третий вход H. Нулевой вход C₀ не подключайте.',['ADD2','ADD2']],
+['Мини-процессор','Соедините память команд, арифметику и регистр. Выполните программу и получите 7 на дисплее.','Слева ROM, в центре ALU, справа REG. Регистр возвращает значение на вход R. Нажмите «Такт» для исполнения.',['ROM','ALU','REG']],
+['Песочница','Соберите свою схему. Соединяйте контакты справа налево, нажимайте на входы и наблюдайте за результатом.','Начните с рычага, NOT и лампы. Соедините блоки за круглые контакты.',[]]]
+let level=0,done=[],state,undo=[],redo=[],sel=null,tab=0,drag=null,link=null,scale=1,cx=480,cy=240,result,won=false
+const prog=[[2,3],[0,6],[1,2]],cmd=['LOAD 3','ADD 6','SUB 2']
+function fresh(){
+let nodes=[],wires=[]
+function add(id,t,x,y,label='',v=0){nodes.push({id,t,x,y,label,v,base:t,slot:!t})}
+function wire(a,b,j=0,i=0){wires.push({a,b,i,j})}
+if(level<5){
+add('a','IN',160,level===1?240:144,'A',1)
+if(level!==1)add('b','IN',160,level===4?240:336,'B')
+if(level===4)add('s','IN',160,336,'S')
+if(level===2||level===3){
+add('u','',level===2?400:480,144);add('d','',level===2?400:480,336)
+for(let k of ['u','d']){wire('a',k);wire('b',k,1)}
+if(level===2){add('g','',608,240);wire('u','g');wire('d','g',1)}
+}else{add('g','',480,240);wire('a','g');if(level!==1)wire('b','g',1);if(level===4)wire('s','g',2)}
+add('y','OUT',800,level===3?144:240,level===3?'S':'Y');wire(level===3?'u':'g','y')
+if(level===3){add('c','OUT',800,336,'C');wire('d','c')}
+}else if(level===5){
+for(let i=0;i<2;i++){let y=128+i*224,l=i?'H':'L'
+for(let j=0;j<2;j++){let id='ab'[j]+i;add(id,'BUS',128,y-48+j*96,id[0].toUpperCase()+l,i?1:2);wire(id,'g'+i,j)}
+add('g'+i,'',448,y);add('y'+i,'NUM',800,y-(i?48:0),'S'+l);wire('g'+i,'y'+i)}
+wire('g0','g1',2,1);add('c','OUT',800,400,'C');wire('g1','c',0,1)
+}else if(level===6){
+add('p','',128,272);add('g','',384,272);add('r','',608,272);add('y','NUM',832,272,'Y')
+wire('p','g',1);wire('p','g',2,1);wire('g','r');wire('r','g');wire('r','y')}
+return{nodes,wires,pc:0,uid:0}}
+function get(id){return state.nodes.find(n=>n.id===id)}
+function spec(n){return n.t||lessons[level][3][state.nodes.filter(q=>q.slot).indexOf(n)]||'BUF'}
+function run(input={},pc=state.pc,regs={}){
+let val={},busy=new Set(),error='',connected=new Map()
+for(let e of state.wires)connected.set(e.b+':'+e.j,e)
+function read(n){
+if(!n||!n.t)return [0]
+if(val[n.id])return val[n.id]
+if(busy.has(n.id)){error='Цикл без регистра';return [0]}
+busy.add(n.id)
+let [a=0,b=0,c=0]=Array.from(ins(n.t),(_,j)=>{let e=connected.get(n.id+':'+j);return e?calc(e):0})
+let z=a+b+(n.t==='HA'?0:c),v=input[n.id]??n.v,o
+switch(n.t){
+case 'IN':case 'BUS':o=[v];break
+case 'CLK':o=[pc%2];break
+case 'NOT':o=[1-(a&1)];break
+case 'AND':o=[a&b&1];break
+case 'NAND':o=[1-(a&b&1)];break
+case 'OR':o=[(a|b)&1];break
+case 'NOR':o=[1-((a|b)&1)];break
+case 'XOR':o=[(a^b)&1];break
+case 'MUX':o=[c&1?b:a];break
+case 'HA':case 'FA':o=[z&1,(z>>1)&1];break
+case 'ADD2':o=[z&3,(z>>2)&1];break
+case 'ROM':o=pc<3?[prog[pc][1],prog[pc][0]]:[0,0];break
+case 'ALU':o=[(c===2?b:c===1?a-b:a+b)&15];break
+case 'OUT':o=[a&1];break
+case 'BUF':o=[a&1];break
+default:o=[a]}
+busy.delete(n.id);return val[n.id]=o}
+function calc(e){return read(get(e.a))[e.i]??0}
+let next={}
+for(let n of state.nodes)if(n.t==='REG')val[n.id]=[regs[n.id]??n.v]
+for(let n of state.nodes){read(n);if(n.t==='REG'){let e=connected.get(n.id+':0');next[n.id]=e?calc(e):0}}
+return{val,error,next}}
+
+function port(n,out,i){let list=(out?outs:ins)(spec(n));return [n.x+(out?45:-45),n.y+24*(i-(list.length-1)/2)]}
+function text(x,y,t,col='#e2eeff',size=18){return `<text x="${x}" y="${y}" text-anchor="middle" fill="${col}" font-size="${size}">${t}</text>`}
+function path(a,b,k=0){
+let [x,y]=a,[u,v]=b,m=(x+u)/2+k
+if(u<x+24){let h=Math.max(30,Math.min(y,v)-108);return 'M'+x+' '+y+'h24V'+h+'H'+(u-24)+'V'+v+'H'+u}
+return 'M'+x+' '+y+'H'+m+'V'+v+'H'+u}
+function view(){
+B.setAttribute('viewBox',`${cx-480/scale} ${cy-240/scale} ${960/scale} ${480/scale}`);$('zoom').textContent=Math.round(scale*100)+'%'}
+function draw(){
+$('manual').hidden=level===7;$('manual').classList.toggle('picked',!!state.manual)
+$('manual').textContent=state.manual?'С шаблоном':'Без шаблона'
+$('task').textContent=lessons[level][1].split(' Поставьте')[0]+(state.manual?' Соберите схему и подключите контакты вручную.':level===0?' Поставьте один блок в пунктирную ячейку.':'')
+view();result=run()
+let html=`<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#25334a" stroke-width="1.3"/></pattern><pattern id="dots" width="96" height="96" patternUnits="userSpaceOnUse"><path d="M0 5V0H5 M91 0H96V5 M0 91V96H5 M91 96H96V91" stroke="#465570" stroke-width="2" fill="none"/></pattern><radialGradient id="glow"><stop stop-color="#ffaf40" stop-opacity=".38"/><stop offset="1" stop-color="#ff9c30" stop-opacity="0"/></radialGradient></defs><rect x="-5000" y="-5000" width="10000" height="10000" fill="url(#grid)"/><rect x="-5000" y="-5000" width="10000" height="10000" fill="url(#dots)"/>`
+state.wires.forEach((e,i)=>{
+let a=get(e.a),b=get(e.b),v=result.val[a.id]?.[e.i]||0,d=path(port(a,1,e.i),port(b,0,e.j),e.j*12-6)
+html+=`<g data-wire="${i}" fill="none" stroke-linejoin="round"><path d="${d}" stroke="${v?'#ff9a2633':'#0b111e'}" stroke-width="${v?15:10}"/><path d="${d}" stroke="${v?'#ffad40':'#516683'}" stroke-width="5"/>${v?`<path d="${d}" stroke="#ffe7a7" stroke-width="3" stroke-dasharray="7 33"><animate attributeName="stroke-dashoffset" from="40" to="0" dur=".85s" repeatCount="indefinite"/></path>`:''}<path d="${d}" stroke="transparent" stroke-width="16"/></g>`})
+for(let n of state.nodes){
+let t=n.t,V=result.val[n.id]||[0],v=V[0],io=['IN','OUT','BUS','NUM','CLK'].includes(t),col=v?'#ffb84f':'#acbdd8'
+html+=`<g transform="translate(${n.x} ${n.y})" data-id="${n.id}" class="${t?'node':'slot'}">`
+if(t){
+if(io&&v)html+='<circle r="83" fill="url(#glow)"/>'
+html+=`<rect x="-41" y="-42" width="82" height="88" rx="7" fill="transparent"/><image x="-47" y="-50" width="94" height="94" href="${art(t,v)}"/>`
+if(io){let side=level===5||level===4,x=side?(t==='BUS'||t==='IN'?-83:83):0,y=side?0:-62
+html+=`<rect x="${x-33}" y="${y-15}" width="66" height="30" rx="6" fill="${v?'#402e20':'#1c2b43'}" stroke="${v?'#b87c3a':'#43536d'}"/>`+text(x-13,y+6,n.label||t,'#e6edfc',16)+text(x+15,y+7,v,col,20)}
+else html+=text(0,66,t+(t==='REG'?' '+v:''),colors[types.indexOf(t)])
+}else html+=`<rect x="-45" y="-45" width="90" height="90" rx="9" stroke="#54eac0" stroke-width="2.5" stroke-dasharray="8 5" fill="#173437"/><path stroke="#62eac2" stroke-width="4" d="M-13 0H13M0-13V13"/>`+text(0,72,'Блок','#72dbc1',16)
+for(let out of [0,1]){
+let list=(out?outs:ins)(spec(n))
+Array.from(list).forEach((l,i)=>{
+let [x,y]=port(n,out,i);x-=n.x;y-=n.y
+let e=state.wires.find(e=>e.b===n.id&&e.j===i),on=out?V[i]:e&&result.val[e.a]?.[e.i],lit=link&&link.id===n.id&&link.i===i&&link.out===out
+html+=`<g class="port" data-port="${out}:${i}" transform="translate(${x} ${y})"><circle r="12" fill="transparent" stroke="none"/><circle r="7" fill="${lit?'#59ffcc':on?'#ffb446':'#7286a5'}" stroke="${lit?'white':on?'#ffe8ac':'#10192a'}" stroke-width="2"/></g>`
+if(level>=4&&list.length>1)html+=text(x+(out?12:-12),y-6,l,'#b4c9e8',13)})}
+html+='</g>'}
+B.innerHTML=html+'<path id="preview" stroke="#62efc8" stroke-width="3" fill="none" stroke-dasharray="6 4" pointer-events="none"/>'
+$('undo').disabled=!undo.length;$('redo').disabled=!redo.length;$('trash').classList.toggle('picked',sel==='erase')
+$('status').textContent=result.error|| (link?'Выберите второй контакт':sel==='erase'?'Ластик · нажмите на блок или провод':sel?names[types.indexOf(sel)]+' · выберите место':level===7||state.manual?'Соедините выход справа со входом слева':state.nodes.some(n=>!n.t)?'Перетащите блок из инвентаря на пунктир':'Нажмите на вход, чтобы изменить сигнал')
+details()
+}
+function tests(){
+let list=[]
+if(level<5)for(let i=0;i<2**(level===1?1:level===4?3:2);i++){
+let a=level===1?i:i>>1,b=i&1,s=i>>2;a&=1
+let y=[a&b,1-a,a^b,a^b,s?b:a][level]
+list.push([{a,b,s},level===3?{y,c:a&b}:{y}])}
+if(level===5)for(let a=0;a<16;a++)for(let b=0;b<16;b++)list.push([{a0:a%4,a1:a>>2,b0:b%4,b1:b>>2},{y0:(a+b)%4,y1:((a+b)>>2)%4,c:(a+b)>>4}])
+return list}
+function details(){
+let h='',v=id=>result.val[id]?.[0]||0
+if(level<5){
+let keys=level===1?['a']:level===4?['a','b','s']:['a','b']
+h='<b>Таблица истинности</b><table style="'+(level===4?'font-size:12px':'')+'"><thead><tr>'+[...keys.map(k=>k.toUpperCase()),level===3?'S C':'Y','Факт'].map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'
+tests().forEach(([a,b],i)=>{
+let live=keys.every(k=>a[k]===v(k))
+h+=`<tr onclick="example(${i})" class="${live?'live':''}">`+keys.map(k=>`<td>${a[k]}</td>`).join('')+`<td>${Object.values(b).join(' ')}</td><td class="gold">${live&&state.nodes.every(n=>n.t)?Object.keys(b).map(v).join(' '):'–'}</td></tr>`})
+h+='</tbody></table>'
+}else if(level===5)h=`<b>Текущий пример</b><p>Входы: ${4*v('a1')+v('a0')} + ${4*v('b1')+v('b0')}<br>Сумма: ${4*v('y1')+v('y0')} · Перенос: ${v('c')}</p><p>Нажимайте на входы H и L, чтобы менять их от 0 до 3. Проверка охватывает все 256 пар.</p>`
+else{
+if(level===6)h='<b>Программа</b><table><tbody>'+cmd.map((c,i)=>`<tr class="${state.pc===i?'live':''}"><td>0${i}</td><td>${c}</td><td>${i<state.pc?'✓':i===state.pc?'▶':'–'}</td></tr>`).join('')+'</tbody></table>'
+h+=`<p>Такт: ${state.pc}${level===6?' · Y = '+v('y'):''}</p><button onclick="tick()" ${level===6&&state.pc>=3?'disabled':''}>▷ Такт</button> <button onclick="clearClock()">Обнулить</button>`}
+$('details').innerHTML=h}
+function example(i){record();let a=tests()[i][0];for(let n of state.nodes)if(n.id in a)n.v=a[n.id];tone(530);draw();save()}
+function clearClock(){record();zero();draw();save()}
+function zero(){state.pc=0;for(let n of state.nodes)if(n.t==='REG')n.v=0}
+function tick(){if(result.error)return say(result.error);record();for(let n of state.nodes)if(n.t==='REG')n.v=result.next[n.id];state.pc++;tone(290+state.pc%8*40);draw();save()}
+function verify(){
+let fail=t=>{tone(104,.4);say(t)}
+if(level===4&&!state.nodes.some(n=>n.t==='MUX')&&state.manual)return fail('Используйте модуль MUX');if(state.nodes.some(n=>!n.t))return fail('Заполните пунктирные ячейки')
+if(result.error)return fail(result.error)
+if(level===7)return say('Схема без циклов · Блоков: '+state.nodes.length)
+if(level===2&&state.nodes.some(n=>n.t==='XOR'))return fail('Соберите схему без XOR')
+if(level===6){
+if(!['ROM','ALU','REG'].every(t=>state.nodes.some(n=>n.t===t)))return fail('Нужны ROM, ALU и REG')
+let regs=Object.fromEntries(state.nodes.filter(n=>n.t==='REG').map(n=>[n.id,0]))
+for(let i=0;i<3;i++){regs=run({},i,regs).next;let y=run({},i+1,regs).val.y[0];if(y!==[3,9,7][i])return fail(cmd[i]+': получено '+y+', нужно '+[3,9,7][i])}
+record();state.pc=3;for(let n of state.nodes)if(n.t==='REG')n.v=regs[n.id];draw()
+}else for(let [input,expect] of tests()){
+let r=run(input)
+if(Object.keys(expect).some(k=>r.val[k][0]!==expect[k])){
+record();for(let n of state.nodes)if(n.id in input)n.v=input[n.id];draw();save();return fail('Для этих входов нужно: '+Object.entries(expect).map(([k,v])=>get(k).label+' = '+v).join(', '))}}
+done[level]=true;save();progress();[440,554,660,880].forEach((f,i)=>setTimeout(()=>tone(f,.3),i*95))
+modal('Схема работает!',`<p>${level===6?'Процессор выполнил все команды. Результат: 7.':'Пройдено проверок: '+tests().length+'. Все выходы верны.'}</p><button class="primary" onclick="M.close();load(level+1)">${level===6?'В песочницу':'Следующий уровень'} →</button><button onclick="M.close()">Остаться на верстаке</button>`)}
+
+function save(){try{localStorage.setItem('bitLab4-'+level,JSON.stringify(state));localStorage.setItem('bitLab4',JSON.stringify({level,done}))}catch{}}
+function read(k){try{return JSON.parse(localStorage.getItem('bitLab4'+k))}catch{return null}}
+function progress(){
+$('steps').innerHTML=lessons.slice(0,7).map((l,i)=>`<i onclick="load(${i})" title="${l[0]}" class="${i===level?'now':done[i]?'done':''}"></i>`).join('')
+$('count').textContent=level===7?'∞':(level+1)+' / 7'}
+function load(i){
+level=i;state=read('-'+level)||fresh();sel=link=drag=null;undo=[];redo=[];scale=1;cx=480;cy=240
+$('toast').hidden=true;$('lv').textContent=i===7?'СВОБОДНЫЙ РЕЖИМ':'УРОВЕНЬ 0'+(i+1);progress()
+$('title').textContent=lessons[i][0];$('task').textContent=lessons[i][1];$('check').innerHTML=icon('check')+(level===7?' Проверить циклы':' Проверить схему')
+tab=i>=4&&i<7?2:i===7?1:0;palette();draw();save()}
+$('levels').onclick=()=>modal('Выберите уровень',lessons.map((l,i)=>`<button style="justify-content:flex-start" class="${i===level?'picked':''}" onclick="M.close();load(${i})">${i===7?'∞':'0'+(i+1)}　${l[0]} ${done[i]?'✓':''}</button>`).join(''))
+$('hint').onclick=()=>modal('Подсказка',`<p>${lessons[level][2]}</p><button onclick="M.close()">К схеме</button>`)
+$('check').onclick=verify
+function record(prev=JSON.stringify(state)){undo.push(prev);if(undo.length>70)undo.shift();redo=[]}
+function historyStep(a,b){if(!a.length)return;b.push(JSON.stringify(state));state=JSON.parse(a.pop());cancel();save()}
+$('undo').onclick=()=>historyStep(undo,redo);$('redo').onclick=()=>historyStep(redo,undo)
+function mode(manual){
+record();state=fresh();if(manual){state.manual=true;state.wires=[];state.nodes=state.nodes.filter(n=>!n.slot)}M.close();cancel();save();$('fit').click()}
+$('manual').onclick=()=>modal(state.manual?'Вернуть шаблон?':'Самостоятельная сборка',`<p>${state.manual?'Вернуть готовые соединения и места для блоков?':'На поле останутся только входы и выходы. Добавляйте блоки и протягивайте провода между контактами сами.'} Текущая схема сбросится. Действие можно отменить.</p><button onclick="mode(!state.manual)">Продолжить</button>`)
+$('reset').onclick=()=>modal('Сбросить схему?',`<p>Верстак вернётся в начальное состояние. Действие можно отменить.</p><button onclick="mode(state.manual)">Сбросить</button>`)
+function zoom(d){scale=Math.min(2.5,Math.max(.5,scale+d));view()}
+$('plus').onclick=()=>zoom(.25);$('minus').onclick=()=>zoom(-.25);$('fit').onclick=()=>{scale=1;cx=480;cy=240;view()}
+B.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?.25:-.25)}
+function cancel(){sel=link=drag=null;$('ghost').hidden=true;palette();draw()}
+function choose(t){sel=sel===t?null:t;link=null;palette();draw()}
+$('trash').onclick=()=>choose('erase')
+function palette(){
+$('tabs').innerHTML=['Логика','Базовые','Модули'].map((t,i)=>`<button class="${tab===i?'active':''}" onclick="tab=${i};cancel()">${t}</button>`).join('')
+$('items').innerHTML=groups[tab].map((t,i)=>`<button title="${names[types.indexOf(t)]}" class="tile ${sel===t?'picked':''}" data-t="${t}"><span class="key">${i+1}</span><img draggable="false" src="${art(t)}">${name(t)}</button>`).join('')
+for(let el of document.querySelectorAll('.tile'))el.onpointerdown=e=>{if(e.button)return;e.preventDefault();drag={type:'new',t:el.dataset.t,x:e.clientX,y:e.clientY};$('ghost').src=art(drag.t)}}
+function point(e){let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(B.getScreenCTM().inverse());return [p.x,p.y]}
+function hit(e){let el=document.elementFromPoint(e.clientX,e.clientY),id=el?.closest('[data-id]')?.dataset.id,w=el?.closest('[data-wire]')?.dataset.wire,p=el?.closest('[data-port]')?.dataset.port
+return {n:get(id),w,p:p?{id,out:+p[0],i:+p[2]}:null,inside:B.contains(el)}}
+function changed(){if(level===6)zero();tone(205,.14);link=sel=null;palette();draw();save()}
+function remove(n,w){
+if(n){if(n.base&&n.label)return say('Это контакт задания')
+record()
+if(n.slot){n.t='';n.v=0}
+else{state.nodes=state.nodes.filter(x=>x!==n);state.wires=state.wires.filter(e=>e.a!==n.id&&e.b!==n.id)}}
+else if(w!=null){record();state.wires.splice(+w,1)}
+else return
+changed()}
+function near(x,y,ignore){return state.nodes.find(n=>n!==ignore&&Math.abs(n.x-x)<89&&Math.abs(n.y-y)<85)}
+function place(t,x,y){
+let n=near(x,y)
+if(n){
+if(!n.slot||Math.abs(n.x-x)>62||Math.abs(n.y-y)>62)return say('Клетка занята')
+let original=fresh(),expected=lessons[level][3][state.nodes.filter(a=>a.slot).indexOf(n)]
+if(ins(t).length!==ins(expected).length||outs(t).length!==outs(expected).length)return say('Не подходит число контактов')
+record();n.t=t;n.v=0
+for(let e of original.wires)if((e.a===n.id||e.b===n.id)&&!state.wires.some(w=>w.b===e.b&&w.j===e.j))state.wires.push(e)
+}else{
+x=Math.round(x/32)*32;y=Math.round(y/32)*32;if(near(x,y))return say('Недостаточно места')
+record();state.nodes.push({id:'n'+(++state.uid),x,y,t,v:0})}
+changed()}
+function connect(p,q){
+if(p.out===q.out||p.id===q.id){say('Соедините выход справа со входом слева');link=null;draw();return}
+if(!p.out)[p,q]=[q,p]
+record();state.wires=state.wires.filter(e=>e.b!==q.id||e.j!==q.i);state.wires.push({a:p.id,i:p.i,b:q.id,j:q.i});changed();tone(650)}
+B.oncontextmenu=e=>e.preventDefault()
+B.onpointerdown=e=>{
+if(drag)return;e.preventDefault()
+let {n,p,w}=hit(e),[x,y]=point(e),start={x:e.clientX,y:e.clientY,X:x,Y:y}
+if(e.button===2||sel==='erase'){remove(n,w);return}
+if(sel){place(sel,x,y);return}
+if(p){
+if(link){connect(link,p);return}
+link=p;drag={...start,type:'wire'};draw();return}
+if(link){link=null;draw();return}
+if(n){
+if(!n.t){say('Сначала выберите блок в инвентаре');return}
+drag={...start,type:'move',n,old:JSON.stringify(state),nx:n.x,ny:n.y}}
+else drag={...start,type:'pan',cx,cy,ratio:1/B.getScreenCTM().a}}
+window.onpointermove=e=>{
+if(!drag&&!link)return
+let [x,y]=point(e)
+if(link){let a=port(get(link.id),link.out,link.i);$('preview').setAttribute('d','M'+a.join(' ')+'L'+x+' '+y)}
+if(!drag)return
+let dx=e.clientX-drag.x,dy=e.clientY-drag.y
+if(Math.hypot(dx,dy)>5)drag.moved=true
+if(!drag.moved)return
+if(drag.type==='new'){let g=$('ghost');g.hidden=false;g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'}
+if(drag.type==='pan'){cx=drag.cx-dx*drag.ratio;cy=drag.cy-dy*drag.ratio;view()}
+if(drag.type==='move'){let a=drag.nx+Math.round((x-drag.X)/32)*32,b=drag.ny+Math.round((y-drag.Y)/32)*32
+if(!near(a,b,drag.n)){drag.n.x=a;drag.n.y=b;draw()}}}
+window.onpointerup=e=>{
+if(!drag)return
+let d=drag;drag=null;$('ghost').hidden=true
+let {inside,p}=hit(e),[x,y]=point(e)
+if(d.type==='new'){if(d.moved&&inside)place(d.t,x,y);else choose(d.t)}
+if(d.type==='wire'&&d.moved){if(p&&link)connect(link,p);else cancel()}
+if(d.type==='move'){let n=d.n
+if(d.moved){if(!inside){n.x=d.nx;n.y=d.ny}else record(d.old)}
+else if(['IN','BUS'].includes(n.t)){record();n.v=(n.v+1)%(n.t==='IN'?2:level===5&&n.label?4:16);tone(n.v?620:310);if(n.v)setTimeout(()=>tone(890,.08,.02),65)}
+else if(n.t==='CLK')tick()
+else say(names[types.indexOf(n.t)]+' · '+(result.val[n.id]||[]).join(' / '))
+draw();save()}}
+window.onpointercancel=()=>{if(drag?.old)state=JSON.parse(drag.old);cancel()}
+window.onkeydown=e=>{if(M.open)return;if(e.key==='Escape')cancel();else if(e.ctrlKey&&e.code==='KeyZ')$('undo').click();else if(e.ctrlKey&&e.code==='KeyY')$('redo').click();else if(groups[tab][+e.key-1])choose(groups[tab][+e.key-1])}
+let saved=read('');done=saved?.done||[];load(saved?.level||0)
+</script></html>
